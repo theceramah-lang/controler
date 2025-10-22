@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="phone-screen">
+      
+      <!-- Menu Utama -->
+      <div id="menu-utama" class="page active">
+        <h1>🏠 Smart Home</h1>
+        <div class="menu">
+          <button onclick="showPage('lampu')">💡 Lampu</button>
+          <button onclick="showPage('kipas')">🌀 Kipas</button>
+          <button onclick="showPage('ac')">❄️ AC</button>
+        </div>
+      </div>
+
+      <!-- Menu Lampu -->
+      <div id="menu-lampu" class="page">
+        <h2>Kontrol Lampu</h2>
+        <div class="device-grid">
+          <div class="device">
+            <span>Lampu Ruang Tamu</span>
+            <label class="switch">
+              <input type="checkbox" id="lampuRuangTamu" onchange="updateStatus('lampuRuangTamu-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="lampuRuangTamu-status" class="status-text">OFF</p>
+          </div>
+          <div class="device">
+            <span>Lampu Kamar Tidur</span>
+            <label class="switch">
+              <input type="checkbox" id="lampuKamarTidur" onchange="updateStatus('lampuKamarTidur-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="lampuKamarTidur-status" class="status-text">OFF</p>
+          </div>
+          <div class="device">
+            <span>Lampu Teras</span>
+            <label class="switch">
+              <input type="checkbox" id="lampuTeras" onchange="updateStatus('lampuTeras-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="lampuTeras-status" class="status-text">OFF</p>
+          </div>
+          <div class="device">
+            <span>Lampu Dapur</span>
+            <label class="switch">
+              <input type="checkbox" id="lampuDapur" onchange="updateStatus('lampuDapur-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="lampuDapur-status" class="status-text">OFF</p>
+          </div>
+        </div>
+        <button class="back" onclick="showPage('utama')">⬅ Kembali</button>
+      </div>
+
+      <!-- Menu Kipas -->
+      <div id="menu-kipas" class="page">
+        <h2>Kontrol Kipas</h2>
+        <div class="device-grid">
+          <div class="device">
+            <span>Kipas Ruang Tamu</span>
+            <label class="switch">
+              <input type="checkbox" id="kipasRuangTamu" onchange="updateStatus('kipasRuangTamu-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="kipasRuangTamu-status" class="status-text">OFF</p>
+          </div>
+          <div class="device">
+            <span>Kipas Kamar Tidur</span>
+            <label class="switch">
+              <input type="checkbox" id="kipasKamarTidur" onchange="updateStatus('kipasKamarTidur-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="kipasKamarTidur-status" class="status-text">OFF</p>
+          </div>
+        </div>
+        <button class="back" onclick="showPage('utama')">⬅ Kembali</button>
+      </div>
+
+      <!-- Menu AC -->
+      <div id="menu-ac" class="page">
+        <h2>Kontrol AC</h2>
+        <div class="device-grid">
+          <div class="device">
+            <span>AC Kamar Tidur</span>
+            <label class="switch">
+              <input type="checkbox" id="acKamarTidur" onchange="updateStatus('acKamarTidur-status', this)">
+              <span class="slider"></span>
+            </label>
+            <p id="acKamarTidur-status" class="status-text">OFF</p>
+          </div>
+        </div>
+        <button class="back" onclick="showPage('utama')">⬅ Kembali</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
